@@ -7,7 +7,7 @@ import json
 import sqlite3
 import httpx
 
-DB_PATH = Path(__file__).with_name("greenscan.db")
+DB_PATH = Path("/tmp/greenscan.db")
 OFF_API = "https://world.openfoodfacts.org/api/v3/product/{barcode}"
 USER_AGENT = "GreenScan/2.0 (educational graduation project; product lookup)"
 
@@ -18,7 +18,7 @@ app = FastAPI(
 )
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173", "https://greenscan-five.vercel.app"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
